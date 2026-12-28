@@ -33,3 +33,7 @@ updates:
       # lift this once it supports vite 8.
       - dependency-name: "vite"
         update-types: ["version-update:semver-major"]
+      # typescript-eslint (via @nextcloud/eslint-config) requires
+      # typescript <6.1; lift this once it supports newer versions.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
