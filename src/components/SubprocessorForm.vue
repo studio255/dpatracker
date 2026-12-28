@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import type { Subprocessor, SubprocessorPayload } from '../types.ts'
+
 import { getCurrentUser } from '@nextcloud/auth'
 import { t } from '@nextcloud/l10n'
 import { generateUrl } from '@nextcloud/router'
-import type { Subprocessor, SubprocessorPayload } from '../types'
-import NcDialog from '@nextcloud/vue/components/NcDialog'
+import { ref, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
-import NcTextField from '@nextcloud/vue/components/NcTextField'
+import NcDialog from '@nextcloud/vue/components/NcDialog'
 import NcTextArea from '@nextcloud/vue/components/NcTextArea'
+import NcTextField from '@nextcloud/vue/components/NcTextField'
 
 const props = defineProps<{
 	open: boolean
@@ -31,7 +32,9 @@ const saving = ref(false)
 const error = ref('')
 
 watch(() => props.open, (val) => {
-	if (!val) return
+	if (!val) {
+		return
+	}
 	error.value = ''
 	saving.value = false
 	if (props.item) {
@@ -76,7 +79,9 @@ function openFilePicker() {
 	(window as any).OC.dialogs.filepicker(
 		t('dpatracker', 'Select DPA document'),
 		async (path: string) => {
-			if (!path || typeof path !== 'string') return
+			if (!path || typeof path !== 'string') {
+				return
+			}
 			dpaFileName.value = path.split('/').pop() ?? path
 			dpaFileId.value = await resolveFileId(path)
 		},
@@ -119,7 +124,7 @@ async function submit() {
 	<NcDialog
 		:open="open"
 		:name="item ? t('dpatracker', 'Edit subprocessor') : t('dpatracker', 'Add subprocessor')"
-		:close-on-click-outside="false"
+		:closeOnClickOutside="false"
 		@update:open="emit('update:open', $event)">
 		<form :class="$style.form" @submit.prevent="submit">
 			<NcTextField
@@ -190,7 +195,7 @@ async function submit() {
 
 		<template #actions>
 			<NcButton :disabled="saving" :text="t('dpatracker', 'Cancel')" @click="emit('update:open', false)" />
-			<NcButton type="primary"
+			<NcButton variant="primary"
 				:disabled="saving"
 				:text="saving ? t('dpatracker', 'Saving…') : t('dpatracker', 'Save')"
 				@click="submit" />
