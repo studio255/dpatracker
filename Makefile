@@ -18,5 +18,5 @@ clean:
 .PHONY: appstore
 appstore: clean
 	mkdir -p $(appstore_dir)
-	rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='.nvmrc' --exclude='.eslintrc.cjs' --exclude='.php-cs-fixer.dist.php' --exclude='stylelint.config.cjs' --exclude='tsconfig.json' --exclude='vite.config.ts' --exclude='psalm.xml' --exclude='rector.php' --exclude='package.json' --exclude='package-lock.json' --exclude='openapi.json' --exclude='src' --exclude='tests' --exclude='vendor-bin' --exclude='node_modules' --exclude='build' --exclude='Makefile' --exclude='krankerl.toml' --exclude='CLAUDE.md' ./ $(appstore_dir)/
+	rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='.nvmrc' --exclude='eslint.config.js' --exclude='.php-cs-fixer.dist.php' --exclude='stylelint.config.cjs' --exclude='tsconfig.json' --exclude='vite.config.ts' --exclude='psalm.xml' --exclude='rector.php' --exclude='package.json' --exclude='package-lock.json' --exclude='openapi.json' --exclude='src' --exclude='tests' --exclude='vendor-bin' --exclude='node_modules' --exclude='build' --exclude='Makefile' --exclude='krankerl.toml' --exclude='CLAUDE.md' ./ $(appstore_dir)/
 	tar -czf $(package) -C $(artifacts_dir) $(app_name)
