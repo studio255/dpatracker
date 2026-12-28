@@ -1,4 +1,4 @@
-import type { Subprocessor, SubprocessorPayload } from './types'
+import type { Subprocessor, SubprocessorPayload } from './types.ts'
 
 const BASE = '/ocs/v2.php/apps/dpatracker/subprocessors'
 
@@ -19,23 +19,28 @@ async function ocsRequest<T>(path: string, options: RequestInit = {}): Promise<T
 	return json.ocs.data as T
 }
 
-export const fetchAll = (): Promise<Subprocessor[]> =>
-	ocsRequest<Subprocessor[]>('')
+export function fetchAll(): Promise<Subprocessor[]> {
+	return ocsRequest<Subprocessor[]>('')
+}
 
-export const fetchOne = (id: number): Promise<Subprocessor> =>
-	ocsRequest<Subprocessor>(`/${id}`)
+export function fetchOne(id: number): Promise<Subprocessor> {
+	return ocsRequest<Subprocessor>(`/${id}`)
+}
 
-export const createOne = (payload: SubprocessorPayload): Promise<Subprocessor> =>
-	ocsRequest<Subprocessor>('', {
+export function createOne(payload: SubprocessorPayload): Promise<Subprocessor> {
+	return ocsRequest<Subprocessor>('', {
 		method: 'POST',
 		body: JSON.stringify(payload),
 	})
+}
 
-export const updateOne = (id: number, payload: SubprocessorPayload): Promise<Subprocessor> =>
-	ocsRequest<Subprocessor>(`/${id}`, {
+export function updateOne(id: number, payload: SubprocessorPayload): Promise<Subprocessor> {
+	return ocsRequest<Subprocessor>(`/${id}`, {
 		method: 'PUT',
 		body: JSON.stringify(payload),
 	})
+}
 
-export const deleteOne = (id: number): Promise<void> =>
-	ocsRequest<void>(`/${id}`, { method: 'DELETE' })
+export function deleteOne(id: number): Promise<void> {
+	return ocsRequest<void>(`/${id}`, { method: 'DELETE' })
+}

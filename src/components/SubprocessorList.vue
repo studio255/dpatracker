@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import { generateUrl } from '@nextcloud/router'
-import { t } from '@nextcloud/l10n'
-import type { Subprocessor } from '../types'
-import NcActions from '@nextcloud/vue/components/NcActions'
-import NcActionButton from '@nextcloud/vue/components/NcActionButton'
-import NcButton from '@nextcloud/vue/components/NcButton'
-import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
-import NcEmptyContent from '@nextcloud/vue/components/NcEmptyContent'
+import type { Subprocessor } from '../types.ts'
 
-const exportUrl = generateUrl('/apps/dpatracker/export')
+import { t } from '@nextcloud/l10n'
+import { generateUrl } from '@nextcloud/router'
+import NcActionButton from '@nextcloud/vue/components/NcActionButton'
+import NcActions from '@nextcloud/vue/components/NcActions'
+import NcButton from '@nextcloud/vue/components/NcButton'
+import NcEmptyContent from '@nextcloud/vue/components/NcEmptyContent'
+import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 
 defineProps<{
 	items: Subprocessor[]
@@ -20,6 +19,9 @@ const emit = defineEmits<{
 	delete: [id: number]
 	create: []
 }>()
+
+const exportUrl = generateUrl('/apps/dpatracker/export')
+
 </script>
 
 <template>
@@ -30,7 +32,7 @@ const emit = defineEmits<{
 				target="_blank"
 				:text="t('dpatracker', 'Export PDF')"
 				:aria-label="t('dpatracker', 'Export PDF')" />
-			<NcButton type="primary" :text="t('dpatracker', 'Add subprocessor')" @click="emit('create')" />
+			<NcButton variant="primary" :text="t('dpatracker', 'Add subprocessor')" @click="emit('create')" />
 		</div>
 
 		<NcLoadingIcon v-if="loading" :size="32" :class="$style.spinner" />

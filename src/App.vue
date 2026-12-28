@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import type { Subprocessor, SubprocessorPayload } from './types.ts'
+
 import { t } from '@nextcloud/l10n'
-import type { Subprocessor, SubprocessorPayload } from './types'
-import { fetchAll, createOne, updateOne, deleteOne } from './api'
-import SubprocessorList from './components/SubprocessorList.vue'
-import SubprocessorForm from './components/SubprocessorForm.vue'
+import { onMounted, ref } from 'vue'
 import NcAppContent from '@nextcloud/vue/components/NcAppContent'
 import NcContent from '@nextcloud/vue/components/NcContent'
+import SubprocessorForm from './components/SubprocessorForm.vue'
+import SubprocessorList from './components/SubprocessorList.vue'
+import { createOne, deleteOne, fetchAll, updateOne } from './api.ts'
 
 const items = ref<Subprocessor[]>([])
 const loading = ref(true)
@@ -51,7 +52,9 @@ async function onSave(payload: SubprocessorPayload) {
 }
 
 async function onDelete(id: number) {
-	if (!confirm(t('dpatracker', 'Delete this subprocessor?'))) return
+	if (!confirm(t('dpatracker', 'Delete this subprocessor?'))) {
+		return
+	}
 	try {
 		await deleteOne(id)
 		await load()
@@ -64,7 +67,7 @@ onMounted(load)
 </script>
 
 <template>
-	<NcContent app-name="dpatracker">
+	<NcContent appName="dpatracker">
 		<NcAppContent :class="$style.content">
 			<p v-if="globalError" :class="$style.error">
 				{{ globalError }}
